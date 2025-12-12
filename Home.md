@@ -1,5 +1,3 @@
-# Home
-
 # What is Talk2Care
 This repository contains the backend for the Comenius Project: Talk2Care. Talk2Care is a conversational AI developed to engage with students and simulate realistic scenarios that they can rehearse before applying them in real-life situations.
 
