@@ -1,9 +1,9 @@
 The Manager acts as the orchestrator of the backend. It receives inputs from the frontend and, depending on the input, executes one of two workflows. These workflows are important because they determine the order in which components are called. The design also ensures that all complex code is handled in the manager, keeping the individual components as modular as possible and allowing them to be easily replaced if needed.
 
 - **Conversation workflow** handles real-time AI responses to student audio.
-- **Feedback workflow** assesses the conversation and generates feedback including speech metrics and communication pattern analysis.
+- **Feedback workflow** assesses the conversation and generates feedback which includes speech metrics and communication pattern analysis.
 
-### Overview of the Manager Directory
+### Directory Overview
 ```
 - prompts/ – holds scenario instructions
 - Dockerfile – instructions to build the container
@@ -28,3 +28,41 @@ The prompts directory contains the instruction prompts used by the language mode
 - ``feedback<0>.txt`` – defines how the model should asses scenario 0
 
 When creating a new scenario, choose a scenario number that is not already in use and ensure that both files exist. The system relies on this numbering convention to correctly match conversation workflows with their corresponding feedback workflows.
+
+### Endpoints
+The backend communicates with the other components and also defines the workflow through http requests
+
+```
+/general – main entry point which is called by the frontend. Generate and feedback are called internally.
+/generate – defines the conversation workflow
+/feedback – defines the feedback workflow
+```
+
+#### General Endpoint
+The frontend calls the ``/general`` endpoint and sends the following items in JSON format:
+
+- **username**: string; defines the user to link it to the database for conversation history
+- **audio**: string; receives the student’s audio input
+- **scenario**: integer; defines the scenario based on the number
+- **feedback**: boolean; determines which workflow is being called
+
+At the end of every interaction, /general returns a JSON that includes:
+
+- **text** response of the backend to the user
+- **audio** same as text but converted into audio
+
+Note: ``/generate`` and ``/feedback`` return the same structure; ``/general`` simply forwards it to the frontend.
+
+#### Generate Call
+The ``/generate`` endpoint is called internally by ``/general``. It processes the request and executes the conversation workflow. Its purpose is too start a session for a new username if it does not exist in the database. It also stores all interactions in the SQLite database, creating a conversation history.
+
+```
+Student sends audio → STT → LLM → TTS → Sent audio/text to Student
+```
+
+#### Feedback Call
+The ``/feedback`` endpoint concludes the conversation and assesses its history. Before running this call it requires a username and conversation history; ``/generate`` must have been run at least once. This call does not require audio; it only loads the conversation history to assess it
+
+```
+Feedback boolean is true → LLM → TTS → Sent response to Student
+```
