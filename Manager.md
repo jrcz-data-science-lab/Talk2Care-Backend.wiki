@@ -1,23 +1,23 @@
-The manager acts as the orchestrator of the backend. It recieves inputs from the frontend and depending on the input it will act out one of the two workflows specified these workflows are important as it determines the order how the components are called. The idea is also that all complex code is handled in the manager in order too keep the components as modular and possible in order to easily replace them.
+The Manager acts as the orchestrator of the backend. It receives inputs from the frontend and, depending on the input, executes one of two workflows. These workflows are important because they determine the order in which components are called. The design also ensures that all complex code is handled in the manager, keeping the individual components as modular as possible and allowing them to be easily replaced if needed.
 
-The manager is dockerized and works from its own container in the network. ``Dockerfile``, ``requirements.txt`` and ``entrypoint.sh`` are files used to build the container. The ``prompts`` directory holds all the instructions list for the models to play out scenarios. ``app.py`` is the centre point of the component and is where the script starts. The remaining files are functions that are called by app.py
+- **Conversation workflow** handles real-time AI responses to student audio.
+- **Feedback workflow** assesses the conversation and generates feedback including speech metrics and communication pattern analysis.
 
 ### Overview of the Manager Directory
 ```
-Manager
-- prompts
-- dockerfile
-- app.y
-- config.py
-- db_utils.py
-- emailsender.py
-- entrypoint.sh
-- feedback_formatter
-- gordon_patterns.py
-- requirement.txt
-- speech_analysis
-- sqlite.py
-- user_management.py
+- prompts/ – holds scenario instructions
+- Dockerfile – instructions to build the container
+- app.py – main script; starts the server and orchestrates workflows
+- config.py – configuration and feature flags
+- db_utils.py – database functions for storing and reading conversation
+- emailsender.py – handles sending emails
+- entrypoint.sh – startup script for container
+- feedback_formatter.py – formats raw feedback into student-friendly structure
+- gordon_patterns.py – analyzes conversation using Gordon communication patterns
+- requirements.txt – lists Python dependencies at build
+- speech_analysis.py – speech metrics and performance analysis functions
+- sqlite.py – initializes and manages the SQLite database
+- user_management.py – user validation and management
 ```
 
 ### Prompts Directory
