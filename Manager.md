@@ -69,8 +69,8 @@ The frontend calls the ``/general`` endpoint and sends the following items in JS
 
 At the end of every interaction, /general returns a JSON that includes:
 
-- **text** response of the backend to the user
-- **audio** same as text but converted into audio
+- **text**: string; response of the backend to the user
+- **audio**: string; same as text but converted into audio
 
 Note: ``/generate`` and ``/feedback`` return the same structure; ``/general`` simply forwards it to the frontend.
 
