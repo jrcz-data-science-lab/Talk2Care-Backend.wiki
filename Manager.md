@@ -29,6 +29,27 @@ The prompts directory contains the instruction prompts used by the language mode
 
 When creating a new scenario, choose a scenario number that is not already in use and ensure that both files exist. The system relies on this numbering convention to correctly match conversation workflows with their corresponding feedback workflows.
 
+#### Prompting
+The prewritten prompts are the first prompts sent to the AI. For files named conversation, the prompt instructs the AI on the context of the scenario and how it should behave during the interaction.
+
+```
+/nothink
+Scenario: Je bent een patient in een anamense gesprek de student zal het gesprek leiden en je ondervragen.
+Behaviour: de student moet het gesprek leiden beantwoord hun vragen en blijf op het onderwerp
+Onderstaand volgt de volledige gesprekshistorie:  
+{convo}
+```
+
+The feedback prompt contains instructions on how the AI should assess the overall conversation. This includes criteria for evaluation, feedback structure, and advice formulation.
+
+```
+/nothink
+Scenario: Je taak is om een gesprek te beoordelen tussen en patient en de student. 
+Behaviour: Gebaseerd op het gesprekhistorie geef punten aan die the student goed deed en slecht deed.
+Onderstaand volgt de volledige gesprekshistorie:  
+{convo}
+```
+
 ### Endpoints
 The backend communicates with the other components and also defines the workflow through http requests
 
