@@ -7,7 +7,9 @@ This module sits at the end of the conversational AI pipeline and translates raw
 Feedback is grounded in formal conversation techniques used in nursing education:
 
 * Phase-based interview structure (contact → exploration → closing) from **phase_detection.py.**
-* Gordon Functional Health Patterns used as analytical categories and coverage targets from **gordon_patterns.py** **phase_detection.py**.
+* Gordon Functional Health Patterns used as analytical categories and coverage targets:
+ Keyword definitions in gordon_patterns.py. Turn-level detection in phase_detection.py
+
 
 The tone and rules are formative:
 
