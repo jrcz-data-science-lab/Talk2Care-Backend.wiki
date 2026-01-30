@@ -97,9 +97,9 @@ Files related to database handling are: ``db_utils.py``, ``sqlite.py``, ``user_m
 ### Email
 The email function is called at the end of the feedback call on line 295 in ``app.py``. It summarizes the feedback results and generates an automatic email for the user. It also attaches the results of the conversation in PDF format along with the email. All email-related functionality can be found in the ``email_utils`` directory.
 
-Email functionality is optional and can be disabled, as other functions do not depend on it. However, if used locally, make sure a .env file is present with a valid email account that the backend can use to send emails from.
+Email functionality is optional and can be disabled, as other functions do not depend on it. However, if used locally, make sure a .env file is present at the root of the project directory that contains a valid email account that the backend can use to send emails from.
 
-###### dotenv example
+#### dotenv example
 ```
 EMAIL
 EMAIL_PASSWORD
