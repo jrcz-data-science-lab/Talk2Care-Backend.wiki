@@ -5,12 +5,12 @@ The Manager acts as the orchestrator of the backend. It receives inputs from the
 
 ### Directory Overview
 ```
+- email_utils/ – directory holds all email related files
 - prompts/ – holds scenario instructions
 - Dockerfile – instructions to build the container
 - app.py – main script; starts the server and orchestrates workflows
 - config.py – configuration and feature flags
 - db_utils.py – database functions for storing and reading conversation
-- emailsender.py – handles sending emails
 - entrypoint.sh – startup script for container
 - feedback_formatter.py – formats raw feedback into student-friendly structure
 - gordon_patterns.py – analyzes conversation using Gordon communication patterns
@@ -66,6 +66,7 @@ The frontend calls the ``/general`` endpoint and sends the following items in JS
 - **audio**: string; receives the student’s audio input
 - **scenario**: integer; defines the scenario based on the number
 - **feedback**: boolean; determines which workflow is being called
+- **is_initial_request**: boolean; this will validate the user and not utilize the rest of the backend.
 
 At the end of every interaction, /general returns a JSON that includes:
 
@@ -87,3 +88,23 @@ The ``/feedback`` endpoint concludes the conversation and assesses its history. 
 ```
 Feedback boolean is true → LLM → TTS → Sent response to Student
 ```
+
+### Database
+All data is handled locally through SQLite in the manager. This data is stored in ``chat.db``; the file will be created automatically in the manager folder on startup if it does not exist. Data handling is very minimalistic: we verify if a user exists in the database, and if they do not, a new one is created. The database stores all interactions between the user and the AI, which are assessed at the end of the session. If a session is concluded, the feedback call will automatically delete the user along with their conversation history at the end of the process.
+
+Files related to database handling are: ``db_utils.py``, ``sqlite.py``, ``user_management.py``
+
+### Email
+The email function is called at the end of the feedback call on line 295 in ``app.py``. It summarizes the feedback results and generates an automatic email for the user. It also attaches the results of the conversation in PDF format along with the email. All email-related functionality can be found in the ``email_utils`` directory.
+
+Email functionality is optional and can be disabled, as other functions do not depend on it. However, if used locally, make sure a .env file is present with a valid email account that the backend can use to send emails from.
+
+###### dotenv example
+```
+EMAIL
+EMAIL_PASSWORD
+EMAIL_HOST
+EMAIL_PORT
+```
+
+
